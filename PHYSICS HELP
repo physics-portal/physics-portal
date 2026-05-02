@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KVS Physics Digital Portal</title>
+    <!-- Importing a clean font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2.5rem; letter-spacing: -1px; }
+        header p { margin: 10px 0 0; opacity: 0.9; font-weight: 400; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        nav button {
+            padding: 15px 30px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button:hover { color: var(--secondary); }
+        nav button.active-class {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .class-section { display: none; animation: fadeIn 0.5s ease; }
+        .class-section.active { display: block; }
+
+        /* Chapter Accordion */
+        .chapter {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+
+        .chapter:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+
+        .chapter-header {
+            padding: 20px;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .chapter-content {
+            display: none;
+            padding: 0 20px 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* Sub-Tabs */
+        .tabs-menu {
+            display: flex;
+            gap: 10px;
+            padding: 15px 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-menu button {
+            white-space: nowrap;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .tabs-menu button.active-tab {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .tab-pane {
+            display: none;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #edf2f7;
+        }
+
+        .tab-pane.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Utility */
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>KVS Physics Digital Portal</h1>
+    <p>Kendriya Vidyalaya Sangathan | E-Learning Module</p>
+</header>
+
+<nav>
+    <button id="btn-xi" class="active-class" onclick="showClass('xi')">Class XI</button>
+    <button id="btn-xii" onclick="showClass('xii')">Class XII</button>
+</nav>
+
+<div class="container">
+    <!-- CLASS XI SECTION -->
+    <div id="xi" class="class-section active">
+        <h2>Class XI Curriculum</h2>
+        
+        <!-- Chapter 1 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                Laws of Motion <span>+</span>
+            </div>
+            <div class="chapter-content">
+                <div class="tabs-menu">
+                    <button class="t-btn active-tab" onclick="openTab(event, 'notes1')">Notes</button>
+                    <button class="t-btn" onclick="openTab(event, 'pyq1')">PYQs</button>
+                    <button class="t-btn" onclick="openTab(event, 'test1')">Self-Assessment</button>
+                </div>
+                
+                <div id="notes1" class="tab-pane active">
+                    <h3>Quick Revision</h3>
+                    <ul>
+                        <li><b>First Law:</b> Objects resist changes in motion (Inertia).</li>
+                        <li><b>Second Law:</b> The rate of change of momentum is proportional to applied force ($F = ma$).</li>
+                        <li><b>Third Law:</b> Forces always occur in pairs.</li>
+                    </ul>
+                </div>
+
+                <div id="pyq1" class="tab-pane">
+                    <p><b>Q:</b> Why is it difficult to walk on sand? (CBSE 2022)</p>
+                    <p><b>Ans:</b> Sand gets pushed back, reducing the reaction force from the ground.</p>
+                </div>
+
+                <div id="test1" class="tab-pane">
+                    <p>Identify the unit of Impulse:</p>
+                    <button onclick="alert('Correct! It is Newton-second (N·s)')">N·s</button>
+                    <button onclick="alert('Try again!')">kg·m/s²</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLASS XII SECTION -->
+    <div id="xii" class="class-section">
+        <h2>Class XII Curriculum</h2>
+        
+        <!-- Chapter 1 -->
+        <div class="chapter">
+            <div class="chapter-header" onclick="toggleChapter(this)">
+                Electric Charges & Fields <span>+</span>
+            </div>
+            <div class="chapter-content">
+                <div class="tabs-menu">
+                    <button class="t-btn active-tab" onclick="openTab(event, 'notes2')">Notes</button>
+                    <button class="t-btn" onclick="openTab(event, 'pyq2')">PYQs</button>
+                </div>
+                
+                <div id="notes2" class="tab-pane active">
+                    <h3>Key Concepts</h3>
+                    <p>Quantization of Charge: $Q = \pm ne$</p>
+                    <p>Coulomb's Law: $F = k \frac{q_1 q_2}{r^2}$</p>
+                </div>
+
+                <div id="pyq2" class="tab-pane">
+                    <p><b>Q:</b> Define electric dipole moment.</p>
+                    <p><b>Ans:</b> Product of magnitude of either charge and the distance between them.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle Chapter Content
+    function toggleChapter(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('span');
+        const isOpen = content.style.display === "block";
+        
+        content.style.display = isOpen ? "none" : "block";
+        icon.innerHTML = isOpen ? "+" : "−";
+    }
+
+    // Switch between Tabs inside Chapters
+    function openTab(evt, tabId) {
+        const chapter = evt.target.closest('.chapter-content');
+        
+        // Deactivate all buttons in this chapter
+        chapter.querySelectorAll('.t-btn').forEach(btn => btn.classList.remove('active-tab'));
+        // Hide all panes in this chapter
+        chapter.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+
+        // Activate current
+        evt.target.classList.add('active-tab');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    // Switch between Class XI and XII
+    function showClass(classId) {
+        document.querySelectorAll('.class-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active-class'));
+        
+        document.getElementById(classId).classList.add('active');
+        document.getElementById('btn-' + classId).classList.add('active-class');
+    }
+</script>
+
+</body>
+</html>
